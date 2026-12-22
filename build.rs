@@ -1,4 +1,6 @@
 fn main() {
+    #[cfg(feature = "settings")]
+    day_build::generate_piece_vectors().expect("generate vector accessors");
     // The Updates group's private Fluent catalog (resource/locales/<lang>/app.ftl) becomes
     // `settings::res` through `day_localization_ui::locales!()`.
     #[cfg(feature = "settings")]

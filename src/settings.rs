@@ -14,6 +14,13 @@
 //!
 //! Every string the group shows comes from this crate's private catalog
 //! (`resource/locales/<lang>/app.ftl`), so a missing key in the app's catalog cannot break it.
+mod piece_art {
+    pub mod vectors {
+        use day_spec::VectorName;
+        include!(concat!(env!("OUT_DIR"), "/day_vectors.rs"));
+    }
+}
+
 use crate::{Phase, configuration, managed_installation, prepare};
 use day_piece_settings::{Group, Pref, Provider, pref_enum, rows};
 use day_reactive::{Scope, Signal, on_main};
@@ -132,7 +139,7 @@ fn updates_group() -> Group {
         "updates",
         day_localization_ui::res::str::day_settings_updates(),
     )
-    .icon(day_spec::Symbol::Refresh);
+    .icon(piece_art::vectors::arrow_clockwise.symbol());
     if managed_installation() {
         return group.row(rows::note(res::str::managed()).id(day_core::id!(updates_managed)));
     }

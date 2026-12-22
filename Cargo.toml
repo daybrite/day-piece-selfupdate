@@ -34,6 +34,7 @@ winui = ["ui", "day-piece-settings?/winui"]
 compat = "0.*"
 
 [package.metadata.day.piece]
+vectors = true
 backends = ["appkit", "gtk", "winui", "mock"]
 
 [dependencies]
